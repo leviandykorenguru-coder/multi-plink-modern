@@ -1,0 +1,44 @@
+{
+  "name": "multi-plink-modern",
+  "version": "1.0.1",
+  "description": "Aplikasi Windows SSH dan OpenVPN YAML berbasis Mihomo",
+  "main": "main.js",
+  "author": "Andy Kore",
+  "license": "MIT",
+  "dependencies": {
+    "jpeg-js": "^0.4.4",
+    "js-yaml": "^4.1.0",
+    "jsqr": "^1.4.0",
+    "pngjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "id.andykore.multiplinkmodern",
+    "productName": "Multi-PLink Modern",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "defaults/**/*",
+      "README.txt",
+      "package.json",
+      "node_modules/**/*",
+      "!assets/**/*",
+      "!dist/**/*"
+    ],
+    "extraResources": [{ "from": "assets", "to": "assets" }],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [{ "target": "portable", "arch": ["x64"] }]
+    },
+    "artifactName": "Multi-PLink-Modern-Public-v${version}-Windows-x64.${ext}"
+  }
+}
