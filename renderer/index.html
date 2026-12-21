@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-PLink Modern</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fix.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">MP</span><div><b>Multi-PLink</b><small>SSH + OpenVPN</small></div></div>
+    <nav>
+      <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav" data-page="profiles">▤ <span>Profiles</span></button>
+      <button class="nav" data-page="ssh">⌘ <span>Akun SSH</span></button>
+      <button class="nav" data-page="logs">≡ <span>Log Koneksi</span></button>
+      <button class="nav" data-page="settings">⚙ <span>Pengaturan</span></button>
+    </nav>
+    <div class="version">v1.0.1 Public<br><span>Mihomo v1.19.35</span></div>
+  </aside>
+
+  <main>
+    <header><div><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Pantau dan kendalikan koneksi</p></div><span id="coreBadge" class="badge offline">Tidak berjalan</span></header>
+
+    <section id="dashboard" class="page active">
+      <div class="hero card">
+        <div><span class="eyebrow">STATUS CORE</span><h2 id="connectionTitle">Core berhenti</h2><p id="activeProfileText">Pilih profil pada menu Profiles</p></div>
+        <button id="powerButton" class="power">▶</button>
+      </div>
+      <div class="grid3">
+        <div class="card stat"><span>Profil aktif</span><strong id="statProfile">-</strong></div>
+        <div class="card stat"><span>Jumlah node</span><strong id="statNodes">0</strong></div>
+        <div class="card stat"><span>Mode</span><strong>Rule</strong></div>
+      </div>
+      <div class="card tips"><h3>Petunjuk cepat</h3><ol><li>Pilih profil di menu Profiles.</li><li>Tekan Periksa untuk memastikan konfigurasi valid.</li><li>Kembali ke Dashboard dan tekan tombol sambungkan.</li></ol></div>
+    </section>
+
+    <section id="profiles" class="page">
+      <div class="card ovpn-credentials">
+        <div><h3>Kredensial OpenVPN</h3><p>Hanya dipakai saat mengimpor file <b>.ovpn</b>. Profil YAML bisa langsung dipilih.</p></div>
+        <label>Username<input id="ovpnUser" placeholder="Username OpenVPN"></label>
+        <label>Password<input id="ovpnPass" type="password" placeholder="Password OpenVPN"></label>
+      </div>
+      <div class="import-row">
+        <button id="importQr">▦ QR Code</button>
+        <button id="importFile">▤ File / OVPN</button>
+        <button id="importLink">↗ Link</button>
+        <button id="importCustom">✎ Custom</button>
+      </div>
+      <div class="card"><div class="card-head"><h3>Daftar Profil</h3><div class="head-actions"><button id="restoreDefaults" class="ghost">Pulihkan profil bawaan</button><button id="openFolder" class="ghost">Buka folder</button></div></div><div id="profileList" class="profile-list"></div></div>
+    </section>
+
+    <section id="ssh" class="page">
+      <div class="card form-card"><h3>Buat Profil Akun SSH</h3><p>Password disimpan hanya di profil lokal komputer Anda.</p>
+        <div class="form-grid">
+          <label>Nama<input id="sshName" value="SSH-01"></label>
+          <label>Host/IP<input id="sshHost" placeholder="server.example.com"></label>
+          <label>Port<input id="sshPort" type="number" value="22"></label>
+          <label>Username<input id="sshUser"></label>
+          <label class="wide">Password<input id="sshPass" type="password"></label>
+        </div>
+        <button id="createSsh" class="primary">Buat profil SSH</button>
+      </div>
+    </section>
+
+    <section id="logs" class="page"><div class="card log-card"><div class="card-head"><h3>Log Mihomo</h3><div class="head-actions"><button id="copyLog" class="ghost">Salin log</button><button id="clearLog" class="ghost">Bersihkan</button></div></div><pre id="logOutput">Belum ada log.</pre></div></section>
+
+    <section id="settings" class="page"><div class="card form-card"><h3>Pengaturan</h3>
+      <label class="switch-row"><span><b>System Proxy</b><small>Arahkan aplikasi Windows melalui Mihomo</small></span><input id="systemProxy" type="checkbox" checked></label>
+      <label>Mixed Port<input id="mixedPort" type="number" value="7890"></label>
+      <button id="saveSettings" class="primary">Simpan pengaturan</button>
+      <div id="coreCheck" class="notice"></div>
+    </div></section>
+  </main>
+
+  <dialog id="textDialog"><form method="dialog"><h3 id="dialogTitle">Masukkan data</h3><label id="dialogNameLabel">Nama file<input id="dialogName"></label><label id="dialogLabel"></label><textarea id="dialogText"></textarea><div class="dialog-actions"><button value="cancel" class="ghost">Batal</button><button id="dialogOk" value="default" class="primary">Simpan</button></div></form></dialog>
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
