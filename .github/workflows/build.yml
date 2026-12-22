@@ -1,0 +1,58 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download Mihomo core
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path assets | Out-Null
+          Invoke-WebRequest -Uri "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.35/mihomo-windows-amd64-compatible-v1.19.35.zip" -OutFile "$env:RUNNER_TEMP/mihomo.zip"
+          Expand-Archive -Path "$env:RUNNER_TEMP/mihomo.zip" -DestinationPath "$env:RUNNER_TEMP/mihomo" -Force
+          Copy-Item "$env:RUNNER_TEMP/mihomo/mihomo-windows-amd64-compatible.exe" "assets/mihomo.exe" -Force
+
+      - name: Build portable Windows EXE
+        run: npm run dist:win
+
+      - name: Verify public build
+        shell: pwsh
+        run: |
+          $file = Get-Item "dist/Multi-PLink-Modern-Public-v1.0.1-Windows-x64.exe"
+          if ($file.Length -lt 50000000) { throw "EXE hasil build terlalu kecil atau tidak lengkap." }
+          Get-FileHash $file.FullName -Algorithm SHA256
+
+      - name: Publish public release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.1-public
+          name: Multi-PLink Modern Public v1.0.1
+          body: |
+            Versi publik aman tanpa akun, username, password, atau profil VPN pribadi.
+
+            Fitur: SSH, OpenVPN YAML, impor QR/File/Link/Custom, validasi profil, log koneksi, dan System Proxy Windows.
+          files: dist/Multi-PLink-Modern-Public-v1.0.1-Windows-x64.exe
+          overwrite_files: true
+          make_latest: true
