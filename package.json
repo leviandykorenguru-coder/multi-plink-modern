@@ -36,7 +36,6 @@
     ],
     "extraResources": [{ "from": "assets", "to": "assets" }],
     "win": {
-      "icon": "build/icon.ico",
       "target": [{ "target": "portable", "arch": ["x64"] }]
     },
     "artifactName": "Multi-PLink-Modern-Public-v${version}-Windows-x64.${ext}"
